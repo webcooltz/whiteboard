@@ -15,6 +15,22 @@ saved to disk after every stroke, so a power cut loses at most the stroke in pro
 Your data lives in the `data/` folder (or wherever `DATA_DIR` points): the live board, saved boards, the activity log
 and the session secret. Back that folder up if the board matters to you.
 
+## Quick setup: share it with friends over the internet
+
+`deploy/server-setup.sh` sets up an always-on Raspberry Pi (latest Raspberry Pi OS) as a public board, with no ports to open on your router.
+It builds the app, runs it as a service that starts on boot, and publishes it over HTTPS with
+[Tailscale Funnel](https://tailscale.com/kb/1223/funnel) (needs a Tailscale account).
+
+1. Copy the script to the Pi, or clone this repository there.
+2. Run `bash deploy/server-setup.sh` (or `bash server-setup.sh` if you copied it) as a user with `sudo`.
+3. Choose a long board password without spaces, quotes or `#`.
+4. Open the Tailscale sign-in link, and approve Funnel if asked.
+5. Note the `https://….ts.net` address it prints. That is your board.
+
+On a tablet or phone, open that address, sign in, and use "Add to Home Screen".
+
+Anyone who has the address and password can draw on or erase the board, so only share them with people you trust.
+
 ## Wall displays
 
 On each display Pi, copy `deploy/pi/kiosk.sh` to `~/whiteboard/` with a `.env` next to it holding `WHITEBOARD_URL`
