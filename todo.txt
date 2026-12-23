@@ -12,6 +12,7 @@ to-do
 -mobile-friendly
 -style better
 -enable/disable features
+-check Tailscale Funnel bandwidth: no published limit (limits are not configurable), test that the board loads and draws well from outside home
 
 done
 -eraser
